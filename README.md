@@ -18,4 +18,8 @@ O objetivo é criar uma plataforma para apresentar criaturas, biomas, equipament
 ## Autor
 Matheus Melo de Freitas
 
-## Ps: Infelizmente o arquivo possui muitas imagens, sigo alterando e continuando o projeto
+## Observação
+Este projeto encontra-se em desenvolvimento contínuo.
+Devido à grande quantidade de imagens utilizadas no bestiário, biomas e criaturas, os arquivos de mídia não foram incluídos neste repositório para manter seu tamanho reduzido e facilitar a navegação pelo código-fonte.
+
+Novas funcionalidades, páginas e conteúdos estão sendo adicionados regularmente.
