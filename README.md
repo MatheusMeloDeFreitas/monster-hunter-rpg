@@ -17,3 +17,5 @@ O objetivo é criar uma plataforma para apresentar criaturas, biomas, equipament
 
 ## Autor
 Matheus Melo de Freitas
+
+## Ps: Infelizmente o arquivo possui muitas imagens, sigo alterando e continuando o projeto
