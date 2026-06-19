@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fireland Map</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+
+        overflow: hidden;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: #0f0b08;
+
+        font-family: serif;
+      }
+
+      /* CONTAINER PRINCIPAL */
+
+      .map-container {
+        position: relative;
+
+        width: 100vw;
+        height: 100vh;
+
+        overflow: hidden;
+      }
+
+      /* MAPA */
+
+      .map-image {
+        width: 100%;
+        height: 100%;
+
+        object-fit: 100%;
+
+        user-select: none;
+        pointer-events: none;
+
+        filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.7));
+      }
+
+      /*
+      ÁREAS CLICÁVEIS
+      Você posiciona por %
+    */
+
+      .area {
+        position: absolute;
+
+        border-radius: 50%;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease,
+          box-shadow 0.25s ease;
+
+        background: rgba(255, 140, 0, 0.08);
+
+        border: 2px solid rgba(255, 180, 80, 0.15);
+      }
+
+      /* HOVER */
+
+      .area:hover {
+        transform: scale(1.08);
+
+        background: rgba(255, 180, 80, 0.22);
+
+        box-shadow:
+          0 0 20px rgba(255, 180, 80, 0.6),
+          0 0 50px rgba(255, 120, 0, 0.35);
+
+        border: 2px solid rgba(255, 220, 140, 0.8);
+      }
+
+      /* TEXTO */
+
+      .tooltip {
+        position: absolute;
+
+        bottom: 110%;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        padding: 8px 14px;
+
+        background: rgba(0, 0, 0, 0.8);
+
+        color: #f6d8a7;
+
+        font-size: 14px;
+
+        letter-spacing: 2px;
+
+        white-space: nowrap;
+
+        border: 1px solid rgba(255, 180, 100, 0.3);
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        transition: opacity 0.2s ease;
+      }
+
+      .area:hover .tooltip {
+        opacity: 1;
+      }
+
+      .lava {
+        height: 200px; /* comprimento = vertical*/
+        width: 240px; /* comprimento = horizontal*/
+
+        top: 330px; /* top = posição y = vertical */
+        left: 400px; /* left =  posição = x horizontal*/
+      }
+
+      .floresta {
+        height: 250px; /* comprimento = vertical*/
+        width: 330px; /* comprimento = horizontal*/
+
+        top: 80px; /* top = posição y = vertical */
+        left: 200px; /* left =  posição = x horizontal*/
+      }
+
+      .caverna {
+        height: 150px; /* comprimento = vertical*/
+        width: 340px; /* comprimento = horizontal*/
+
+        top: 220px; /* top = posição y = vertical */
+        left: 640px; /* left =  posição = x horizontal*/
+      }
+
+      .pico {
+        height: 160px; /* comprimento = vertical*/
+        width: 320px; /* comprimento = horizontal*/
+
+        top: 40px; /* top = posição y = vertical */
+        left: 860px; /* left =  posição = x horizontal*/
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="map-container">
+      <!-- MAPA -->
+
+      <img src="img/fireland-map.png" class="map-image" alt="Mapa Fireland" />
+
+      <!-- ÁREA 1 -->
+
+      <div class="area lava" onclick="openArea('lava.html')"></div>
+
+      <!-- ÁREA 2 -->
+
+      <div class="area floresta" onclick="openArea('floresta.html')"></div>
+
+      <!-- ÁREA 3 -->
+
+      <div class="area caverna" onclick="openArea('caverna.html')"></div>
+
+      <!-- ÁREA 4 -->
+
+      <div class="area pico" onclick="openArea('pico.html')"></div>
+    </div>
+
+    <script>
+      function openArea(page) {
+        window.location.href = page;
+      }
+    </script>
+  </body>
+</html>

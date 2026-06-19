@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BESTIARIO</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+
+        overflow: hidden;
+
+        font-family: serif;
+
+        background: url("paper.png");
+
+        background-size: cover;
+        background-position: center;
+
+        color: #2e1d10;
+      }
+
+      /* ESTRUTURA PRINCIPAL */
+
+      .bestiary-container {
+        width: 100%;
+        height: 100vh;
+
+        display: grid;
+
+        grid-template-columns:
+          300px
+          1fr
+          360px;
+
+        padding: 20px;
+
+        gap: 20px;
+      }
+
+      /*
+    ============================
+    COLUNA ESQUERDA
+    ============================
+    */
+
+      .monster-list {
+        background: rgba(75, 45, 20, 0.18);
+
+        border: 3px solid rgba(78, 50, 24, 0.55);
+
+        backdrop-filter: blur(2px);
+
+        overflow-y: auto;
+
+        padding: 15px;
+
+        box-shadow:
+          inset 0 0 20px rgba(0, 0, 0, 0.15),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .monster-list::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-list::-webkit-scrollbar-thumb {
+        background: #7c542d;
+      }
+
+      .list-title {
+        font-size: 28px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 18px;
+
+        text-align: center;
+
+        color: #4a2c18;
+      }
+
+      /* ITEM */
+
+      .monster-item {
+        display: flex;
+        align-items: center;
+
+        gap: 14px;
+
+        padding: 12px;
+
+        margin-bottom: 12px;
+
+        cursor: pointer;
+
+        border: 2px solid transparent;
+
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border 0.2s ease;
+      }
+
+      .monster-item:hover {
+        transform: translateX(5px);
+
+        background: rgba(255, 180, 80, 0.15);
+
+        border: 2px solid rgba(120, 70, 30, 0.35);
+      }
+
+      .monster-item.active {
+        background: rgba(255, 180, 80, 0.22);
+
+        border: 2px solid #8f5b2d;
+      }
+
+      .monster-icon {
+        width: 52px;
+        height: 52px;
+
+        object-fit: contain;
+      }
+
+      .monster-name {
+        font-size: 22px;
+
+        letter-spacing: 1px;
+      }
+
+      /*
+    ============================
+    CENTRO
+    ============================
+    */
+
+      .monster-view {
+        display: flex;
+        flex-direction: column;
+
+        background: rgba(255, 248, 230, 0.18);
+
+        border: 3px solid rgba(70, 40, 15, 0.5);
+
+        overflow: hidden;
+
+        box-shadow:
+          inset 0 0 30px rgba(0, 0, 0, 0.12),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      /* IMAGEM */
+
+      .monster-image-container {
+        flex: 1;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        overflow: hidden;
+
+        position: relative;
+      }
+
+      .monster-image {
+        width: 90%;
+        max-height: 95%;
+
+        object-fit: contain;
+
+        filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.45));
+
+        transition: transform 0.3s ease;
+      }
+
+      .monster-image:hover {
+        transform: scale(1.03);
+      }
+
+      /* DESCRIÇÃO */
+
+      .monster-description {
+        height: 220px;
+
+        overflow-y: auto;
+
+        padding: 22px;
+
+        background: rgba(35, 20, 10, 0.72);
+
+        color: #e7d7bd;
+
+        line-height: 1.8;
+
+        font-size: 17px;
+
+        border-top: 2px solid rgba(255, 180, 80, 0.25);
+      }
+
+      .monster-description::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-description::-webkit-scrollbar-thumb {
+        background: #8c5b31;
+      }
+
+      /*
+    ============================
+    DIREITA
+    ============================
+    */
+
+      .monster-data {
+        background: rgba(65, 35, 15, 0.18);
+
+        border: 3px solid rgba(78, 50, 24, 0.55);
+
+        padding: 18px;
+
+        overflow-y: auto;
+
+        box-shadow:
+          inset 0 0 20px rgba(0, 0, 0, 0.15),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .monster-data::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-data::-webkit-scrollbar-thumb {
+        background: #7b532b;
+      }
+
+      /* CARDS */
+
+      .data-card {
+        margin-bottom: 20px;
+
+        background: rgba(255, 245, 220, 0.18);
+
+        border: 2px solid rgba(100, 60, 25, 0.35);
+
+        padding: 16px;
+      }
+
+      .card-title {
+        font-size: 22px;
+
+        margin-bottom: 14px;
+
+        color: #4f2f18;
+
+        letter-spacing: 2px;
+      }
+
+      .data-line {
+        margin-bottom: 10px;
+
+        font-size: 16px;
+
+        line-height: 1.6;
+      }
+
+      .drop-item {
+        padding: 8px;
+
+        margin-bottom: 8px;
+
+        background: rgba(0, 0, 0, 0.08);
+
+        border-left: 4px solid #8b5b30;
+      }
+
+      /*
+    ============================
+    RESPONSIVO
+    ============================
+    */
+
+      @media (max-width: 1200px) {
+        .bestiary-container {
+          grid-template-columns: 1fr;
+
+          overflow-y: auto;
+        }
+
+        body {
+          overflow-y: auto;
+        }
+
+        .monster-list {
+          max-height: 300px;
+        }
+
+        .monster-data {
+          max-height: 500px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bestiary-container">
+      <!-- ESQUERDA -->
+
+      <!-- ESQUERDA -->
+
+      <div class="monster-list">
+        <div class="list-title">MONSTROS</div>
+
+        <!-- MONSTRO 1 -->
+
+        <div class="monster-item active" onclick="showMonster('batblast')">
+          <img src="icons/batblast.png" class="monster-icon" />
+
+          <div class="monster-name">BATBLAST</div>
+        </div>
+
+        <!-- MONSTRO 2 -->
+
+        <div class="monster-item" onclick="showMonster('besouro')">
+          <img src="icons/besouro.png" class="monster-icon" />
+
+          <div class="monster-name">BESOURO ROLA-MAGMA</div>
+        </div>
+
+        <!-- MONSTRO 3 -->
+
+        <div class="monster-item" onclick="showMonster('cindervults')">
+          <img src="icons/cindervults.png" class="monster-icon" />
+
+          <div class="monster-name">CINDERVULTS</div>
+        </div>
+
+
+        <!-- MONSTRO 4 -->
+
+        <div class="monster-item" onclick="showMonster('ashlurkers')">
+          <img src="icons/ashlurkers.png" class="monster-icon" />
+
+          <div class="monster-name">ASHLURKERS</div>
+        </div>
+
+        <!-- MONSTRO 5 -->
+
+        <div class="monster-item" onclick="showMonster('radomagma')">
+          <img src="icons/radomagma.png" class="monster-icon" />
+
+          <div class="monster-name">RADOMAGMA</div>
+        </div> 
+
+        <!-- MONSTRO 6 -->
+
+        <div class="monster-item" onclick="showMonster('rockchin')">
+          <img src="icons/rockchin.png" class="monster-icon" />
+
+          <div class="monster-name">ROCKCHIN</div>
+        </div>
+
+        
+        <!-- MONSTRO 7 -->
+
+        <div class="monster-item" onclick="showMonster('magmasioth')">
+          <img src="icons/magmasioth.png" class="monster-icon" />
+
+          <div class="monster-name">MAGMASIOTH</div>
+        </div>
+
+      </div>
+
+
+      <!-- CENTRO -->
+
+      <div class="monster-view">
+        <div class="monster-image-container">
+          <img
+            src="img/batblast.png"
+            class="monster-image"
+            id="monsterImage"
+          />
+        </div>
+
+        <div class="monster-description" id="monsterDescription">
+          Pequenos morcegos que possuem o corpo revestido com magmas, essas criaturinhas adoram ficar pendurados debaixo das cachoeiras de lava, eles estão sempre tendo que se aquecer, se eles começarem a esfirar, seus corpos ficam pesados devido ao magma esfriado, costumam andar em bandos e evitam encontrar predadores maiores.
+        </div>
+      </div>
+
+      <!-- DIREITA -->
+
+      <div class="monster-data">
+        <!-- BIOLOGIA -->
+
+        <div class="data-line">
+          <strong>Classe:</strong>
+          <span id="classe"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Tamanho:</strong>
+          <span id="tamanho"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Habitat:</strong>
+          <span id="habitat"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Peso:</strong>
+          <span id="peso"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Afinidade:</strong>
+          <span id="afinidade"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Diet:</strong>
+          <span id="diet"></span>
+        </div>
+
+        <!-- COMBATE -->
+
+        <div class="data-card">
+          <div class="card-title">COMBATE</div>
+
+          <div class="data-line">
+            <strong>Nivel:</strong> <span id="nivel"></span>
+          </div>
+
+          <div class="data-line">
+            <strong>Elemento:</strong> <span id="elemento"></span>
+          </div>
+
+          <div class="data-line"><strong>Status:</strong> <span id="status"></div>
+
+          <div class="data-line"><strong>Fraqueza:</strong> <span id="fraqueza"></span></div>
+        </div>
+
+        <!-- DROPS -->
+        <div class="data-card">
+          <div class="card-title">DROPS</div>
+        <div id="dropsContainer"></div>
+        </div>
+
+        <!-- CURIOSIDADES -->
+
+        <div class="data-card">
+          <div class="card-title">CURIOSIDADES</div>
+
+          <div class="data-line"> <span id="curiosidade"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================  js  ===========================================-->
+
+    <script>
+      const monsters = {
+        batblast: {
+          image: "img/batblast.png",
+
+          description:
+            "Pequenos morcegos que possuem o corpo revestido com magmas, essas criaturinhas adoram ficar pendurados debaixo das cachoeiras de lava, eles estão sempre tendo que se aquecer, se eles começarem a esfirar, seus corpos ficam pesados devido ao magma esfriado, costumam andar em bandos e evitam encontrar predadores maiores.",
+
+          classe: "Pequeno Mamífero",
+          tamanho: "40cm",
+          habitat: "caverna celeste",
+          peso: "5 kg",
+          afinidade: "Camuflagem, Sobrevivencia",
+          diet: "insectivoro",
+
+          nivel: "fácil",
+          elemento: "Fogo",
+          status: "queimadura/cortes",
+          fraqueza: "Água",
+
+          drops: ["liquido quente", "Asas de Batblast"],
+
+          curiosidade: "curiosidades",
+        },
+
+        besouro: {
+          image: "img/besouro.png",
+
+          description:
+            "Besouros rinocerontes que secretam um liquido inflamavel por fortes fricções, eles usam esse liquido para enrolar o magma e deixalo em forma de bola. Vão rolando até suas tocas, mas se se sentirem ameaçados, riscam suas patas na bola e ela se transforma em uma pequena bomba.",
+
+          classe: "Pequeno Inseto",
+          tamanho: "15 cm",
+          habitat: "caverna celeste/Pico de Zeta",
+          peso: "700 g",
+          afinidade: "Docil/Protetor",
+          diet: "Geofago",
+
+          nivel: "Fácil",
+          elemento: "Fogo",
+          status: "Queimadura/Explosão",
+          fraqueza: "Água",
+
+          drops: ["Bola de magma explosiva", "Chifre de Besouro"],
+
+          curiosidade: "curiosidades",
+        },
+
+        cindervults: {
+          image: "img/cindervults.png",
+
+          description:
+            "Necrófagos enormes. os Cindervults são urubus de fogo, possuem asas com aspecto queimado, pescoço sem penas devido ao calor, bico metálico e olhos vermelhos sensíveis ao calor. Eles circulam áreas onde há caça recente, monstros feridos ou cadáveres derretendo. Quando centenas deles aparecem significa que, ou um monstro gigante morreu... Ou algo MUITO pior matou ele.",
+
+          classe: "Ave",
+          tamanho: "50 cm",
+          habitat: "Cavernas Celeste / Pico de Zeta",
+          peso: "4 kg",
+          afinidade: "Calmos / Pacientes",
+          diet: "Carnivoros / Carniceiros",
+
+          nivel: "Fácil",
+          elemento: "Fogo",
+          status: " Queimadura",
+          fraqueza: "Água",
+
+          drops: ["Cinzas de Cindervult", "Bico de Cindervult"],
+
+          curiosidade: "curiosidades",
+        },
+
+        ashlurkers: {
+          image: "img/ashlurkers.png",
+
+          description:
+            "Pequenos predadores de caverna. Ashlurkers Possue um corpo magro e pele acinzentada, quatro olhos, quase sem pelos, esses predadores gostam de andar em bandos e ficam escondidos na fumaça que a caverna emana, ou e rachaduras, sua tatica é atacar e correr, fazendo as presas cansarem antes deles darem o golpe o final.",
+
+          classe: "Répteis",
+          tamanho: "1 m",
+          habitat: "Floresta de Fogo / Caverna Celestes",
+          peso: "40 kg",
+          afinidade: "Emboscadores / Agressivo",
+          diet: "Carnivoros / Carniceiros",
+
+          nivel: "Médio",
+          elemento: "Fogo",
+          status: " Queimadura/ Corte / Sangramento",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Pele de Ashlurker", "Garras de Ashlurker", "Dentes de Ashlurker"],
+
+          curiosidade: "curiosidades",
+        },
+
+        radomagma: {
+          image: "img/radomagma.png",
+
+          description:
+            "Uma serpe bruta e extremamente territorialista. Seu corpo é coberto por uma fileira de pequenos vulcões que despejam um liquido tão quente quanto lava. Ele usa seu corpo como uma arma, rolando em alta velocidade e espalhando destruição por onde passa.",
+
+          classe: "Serpe Bruta",
+          tamanho: "8 m",
+          habitat: "Caverna Celeste",
+          peso: "10 ton ",
+          afinidade: "Territorialista / Solitario",
+          diet: "Carnívoro/ Onívoro",
+
+          nivel: "Difícil",
+          elemento: "Fogo",
+          status: " Queimadura/ contusão / Explosão",
+          fraqueza: "Água",
+
+          drops: ["Fluido de Radomagma", "Placa de Radomagma", "Escama de Radomagma"],
+
+          curiosidade: "curiosidades",
+        },
+
+        rockchin: {
+          image: "img/rockchin.png",
+
+          description:
+            "Rockchin são répteis especializados em consumir rochas e minerais, desempenhando uma papael vital no ecossistema da Caverna Celeste. Seu sistema digestivo altamente ácido dissolve minerais e extrai nutrientes essenciais, permitindo que sobrevivem em ambientes inóspidos. Apesar de sua natureza pacifica, São extremamente territorias e podem se tornar agressivos se ameaçados durente a alimentação ou descanso",
+
+          classe: "Grande Réptil",
+          tamanho: "5 m",
+          habitat: "Cavernas Celestes / Pico de Zeta",
+          peso: "3 ton",
+          afinidade: "Territorialista / Desconfiado",
+          diet: "Lítofago",
+
+          nivel: "Difícil",
+          elemento: "Fogo",
+          status: " Queimadura/ Contusão / Explosão",
+          fraqueza: "Água",
+
+          drops: ["Queixo de Rockchin", "Minerio derretido", "Escamas de Rockchin"],
+
+          curiosidade: "curiosidades",
+        },
+
+        magmasioth: {
+          image: "img/magmasioth.png",
+
+          description:
+            "Conhecido como rei dos mares de lava. É um predador territorial que domina os lagos e rios de magma da Caverna Celeste. Seu corpo é revestido por placas de obsidiana vulcânica e canais térmicos que mantem o mag,ma circulando internamente. Quando emerge, libera um vapor superaquecido e fuligem incandescente por suas fendas braquiais",
+
+          classe: "Super Predador",
+          tamanho: "10 m",
+          habitat: "Cavernas Celestes",
+          peso: "15 Ton",
+          afinidade: "Extremamente Agressivo",
+          diet: "Carnivoro",
+
+          nivel: "Muito Difícil",
+          elemento: "Fogo/Energia Draconica",
+          status: "queimadura/corte/Sangramento",
+          fraqueza: "Água",
+
+          drops: ["Dente de Magmasioth", "Barbatana de Magmasioth", "Escama de magmasioth"],
+
+          curiosidade: "curiosidades",
+        },
+      };
+
+      function showMonster(monsterName) {
+        const monster = monsters[monsterName];
+
+        // IMAGEM
+        document.getElementById("monsterImage").src = monster.image;
+
+        // DESCRIÇÃO
+        document.getElementById("monsterDescription").innerText =
+          monster.description;
+
+        // FICHA
+        document.getElementById("classe").innerText = monster.classe;
+
+        document.getElementById("tamanho").innerText = monster.tamanho;
+
+        document.getElementById("habitat").innerText = monster.habitat;
+
+        document.getElementById("peso").innerText = monster.peso;
+
+        document.getElementById("afinidade").innerText = monster.afinidade;
+
+        document.getElementById("diet").innerText = monster.diet;
+
+        //COMBATE
+        document.getElementById("nivel").innerText = monster.nivel;
+
+        document.getElementById("elemento").innerText = monster.elemento;
+
+        document.getElementById("status").innerText = monster.status;
+
+        document.getElementById("fraqueza").innerText = monster.fraqueza;
+
+        // DROPS
+
+        const dropsContainer = document.getElementById("dropsContainer");
+
+        dropsContainer.innerHTML = "";
+
+        // CURIOSIDADE 
+
+        document.getElementById("curiosidade").innerText = monster.curiosidade;
+
+        monster.drops.forEach((drop) => {
+          dropsContainer.innerHTML += `
+      <div class="drop-item">
+        ${drop}
+      </div>
+    `;
+        });
+      }
+
+      showMonster("batblast");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BESTIARIO</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+
+        overflow: hidden;
+
+        font-family: serif;
+
+        background: url("paper.png");
+
+        background-size: cover;
+        background-position: center;
+
+        color: #2e1d10;
+      }
+
+      /* ESTRUTURA PRINCIPAL */
+
+      .bestiary-container {
+        width: 100%;
+        height: 100vh;
+
+        display: grid;
+
+        grid-template-columns:
+          300px
+          1fr
+          360px;
+
+        padding: 20px;
+
+        gap: 20px;
+      }
+
+      /*
+    ============================
+    COLUNA ESQUERDA
+    ============================
+    */
+
+      .monster-list {
+        background: rgba(75, 45, 20, 0.18);
+
+        border: 3px solid rgba(78, 50, 24, 0.55);
+
+        backdrop-filter: blur(2px);
+
+        overflow-y: auto;
+
+        padding: 15px;
+
+        box-shadow:
+          inset 0 0 20px rgba(0, 0, 0, 0.15),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .monster-list::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-list::-webkit-scrollbar-thumb {
+        background: #7c542d;
+      }
+
+      .list-title {
+        font-size: 28px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 18px;
+
+        text-align: center;
+
+        color: #4a2c18;
+      }
+
+      /* ITEM */
+
+      .monster-item {
+        display: flex;
+        align-items: center;
+
+        gap: 14px;
+
+        padding: 12px;
+
+        margin-bottom: 12px;
+
+        cursor: pointer;
+
+        border: 2px solid transparent;
+
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border 0.2s ease;
+      }
+
+      .monster-item:hover {
+        transform: translateX(5px);
+
+        background: rgba(255, 180, 80, 0.15);
+
+        border: 2px solid rgba(120, 70, 30, 0.35);
+      }
+
+      .monster-item.active {
+        background: rgba(255, 180, 80, 0.22);
+
+        border: 2px solid #8f5b2d;
+      }
+
+      .monster-icon {
+        width: 52px;
+        height: 52px;
+
+        object-fit: contain;
+      }
+
+      .monster-name {
+        font-size: 22px;
+
+        letter-spacing: 1px;
+      }
+
+      /*
+    ============================
+    CENTRO
+    ============================
+    */
+
+      .monster-view {
+        display: flex;
+        flex-direction: column;
+
+        background: rgba(255, 248, 230, 0.18);
+
+        border: 3px solid rgba(70, 40, 15, 0.5);
+
+        overflow: hidden;
+
+        box-shadow:
+          inset 0 0 30px rgba(0, 0, 0, 0.12),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      /* IMAGEM */
+
+      .monster-image-container {
+        flex: 1;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        overflow: hidden;
+
+        position: relative;
+      }
+
+      .monster-image {
+        width: 90%;
+        max-height: 95%;
+
+        object-fit: contain;
+
+        filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.45));
+
+        transition: transform 0.3s ease;
+      }
+
+      .monster-image:hover {
+        transform: scale(1.03);
+      }
+
+      /* DESCRIÇÃO */
+
+      .monster-description {
+        height: 220px;
+
+        overflow-y: auto;
+
+        padding: 22px;
+
+        background: rgba(35, 20, 10, 0.72);
+
+        color: #e7d7bd;
+
+        line-height: 1.8;
+
+        font-size: 17px;
+
+        border-top: 2px solid rgba(255, 180, 80, 0.25);
+      }
+
+      .monster-description::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-description::-webkit-scrollbar-thumb {
+        background: #8c5b31;
+      }
+
+      /*
+    ============================
+    DIREITA
+    ============================
+    */
+
+      .monster-data {
+        background: rgba(65, 35, 15, 0.18);
+
+        border: 3px solid rgba(78, 50, 24, 0.55);
+
+        padding: 18px;
+
+        overflow-y: auto;
+
+        box-shadow:
+          inset 0 0 20px rgba(0, 0, 0, 0.15),
+          0 0 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .monster-data::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .monster-data::-webkit-scrollbar-thumb {
+        background: #7b532b;
+      }
+
+      /* CARDS */
+
+      .data-card {
+        margin-bottom: 20px;
+
+        background: rgba(255, 245, 220, 0.18);
+
+        border: 2px solid rgba(100, 60, 25, 0.35);
+
+        padding: 16px;
+      }
+
+      .card-title {
+        font-size: 22px;
+
+        margin-bottom: 14px;
+
+        color: #4f2f18;
+
+        letter-spacing: 2px;
+      }
+
+      .data-line {
+        margin-bottom: 10px;
+
+        font-size: 16px;
+
+        line-height: 1.6;
+      }
+
+      .drop-item {
+        padding: 8px;
+
+        margin-bottom: 8px;
+
+        background: rgba(0, 0, 0, 0.08);
+
+        border-left: 4px solid #8b5b30;
+      }
+
+      /*
+    ============================
+    RESPONSIVO
+    ============================
+    */
+
+      @media (max-width: 1200px) {
+        .bestiary-container {
+          grid-template-columns: 1fr;
+
+          overflow-y: auto;
+        }
+
+        body {
+          overflow-y: auto;
+        }
+
+        .monster-list {
+          max-height: 300px;
+        }
+
+        .monster-data {
+          max-height: 500px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bestiary-container">
+      <!-- ESQUERDA -->
+
+      <!-- ESQUERDA -->
+
+      <div class="monster-list">
+        <div class="list-title">MONSTROS</div>
+
+        <!-- MONSTRO 1 -->
+
+        <div class="monster-item active" onclick="showMonster('charmaleao')">
+          <img src="icons/charmaleao.png" class="monster-icon" />
+
+          <div class="monster-name">CHARMALEÃO</div>
+        </div>
+
+        <!-- MONSTRO 2 -->
+
+        <div class="monster-item" onclick="showMonster('agnideo')">
+          <img src="icons/agnideo.png" class="monster-icon" />
+
+          <div class="monster-name">AGNIDEO</div>
+        </div>
+
+        <!-- MONSTRO 3 -->
+
+        <div class="monster-item" onclick="showMonster('javali')">
+          <img src="icons/javali.png" class="monster-icon" />
+
+          <div class="monster-name">JAVALI DE FOGO</div>
+        </div> 
+
+        <!-- MONSTRO 4 -->
+
+        <div class="monster-item" onclick="showMonster('sharmos')">
+          <img src="icons/sharmos.png" class="monster-icon" />
+
+          <div class="monster-name">SHARMOS</div>
+        </div>
+
+        <!-- MONSTRO 5 -->
+
+        <div class="monster-item" onclick="showMonster('gigasharmos')">
+          <img src="icons/gigasharmos.png" class="monster-icon" />
+
+          <div class="monster-name">GIGA-SHARMOS</div>
+        </div>
+
+        <!-- MONSTRO 6 -->
+
+        <div class="monster-item" onclick="showMonster('magnar')">
+          <img src="icons/magnar.png" class="monster-icon" />
+
+          <div class="monster-name">MAGNAR</div>
+        </div>
+
+        <!-- MONSTRO 7 -->
+
+        <div class="monster-item" onclick="showMonster('vulkhanoboa')">
+          <img src="icons/vulkhanoboa.png" class="monster-icon" />
+
+          <div class="monster-name">VULKHANOBOA</div>
+        </div>
+
+      </div>
+
+
+      <!-- CENTRO -->
+
+      <div class="monster-view">
+        <div class="monster-image-container">
+          <img
+            src="img/charmaleao.png"
+            class="monster-image"
+            id="monsterImage"
+          />
+        </div>
+
+        <div class="monster-description" id="monsterDescription">
+          Pequenos répteis ageis que habitam as florestas de fogo, preferindo
+          ficar em arvores de fogo, possuem a capacidade de mudar de cor e
+          textura, adaptando-se ao ambiente para evitar predadores ou
+          surpreender suas presas. São doceis prefirindo fugir e se esconder.
+          Quando se sentem ameaçados expelem um pó extremamente fino e quente,
+          capaz de irritar olhos e vias respiratórias, alem de causar pequenas
+          queimaduras se não cuidar rapidamente.",
+        </div>
+      </div>
+
+      <!-- DIREITA -->
+
+      <div class="monster-data">
+        <!-- BIOLOGIA -->
+
+        <div class="data-line">
+          <strong>Classe:</strong>
+          <span id="classe"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Tamanho:</strong>
+          <span id="tamanho"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Habitat:</strong>
+          <span id="habitat"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Peso:</strong>
+          <span id="peso"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Afinidade:</strong>
+          <span id="afinidade"></span>
+        </div>
+
+        <div class="data-line">
+          <strong>Diet:</strong>
+          <span id="diet"></span>
+        </div>
+
+        <!-- COMBATE -->
+
+        <div class="data-card">
+          <div class="card-title">COMBATE</div>
+
+          <div class="data-line">
+            <strong>Nivel:</strong> <span id="nivel"></span>
+          </div>
+
+          <div class="data-line">
+            <strong>Elemento:</strong> <span id="elemento"></span>
+          </div>
+
+          <div class="data-line"><strong>Status:</strong> <span id="status"></div>
+
+          <div class="data-line"><strong>Fraqueza:</strong> <span id="fraqueza"></span></div>
+        </div>
+
+        <!-- DROPS -->
+
+        <div class="data-card">
+          <div class="card-title">DROPS</div>
+        <div id="dropsContainer"></div>
+        </div>
+
+        <!-- CURIOSIDADES -->
+
+        <div class="data-card">
+          <div class="card-title">CURIOSIDADES</div>
+
+          <div class="data-line"> <span id="curiosidade"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================  js  ===========================================-->
+
+    <script>
+      const monsters = {
+        charmaleao: {
+          image: "img/charmaleao.png",
+
+          description:
+            "Pequenos répteis ageis que habitam as florestas de fogo, preferindo ficar em arvores de fogo, possuem a capacidade de mudar de cor e textura, adaptando-se ao ambiente para evitar predadores ou surpreender suas presas. São doceis prefirindo fugir e se esconder. Quando se sentem ameaçados expelem um pó extremamente fino e quente, capaz de irritar olhos e vias respiratórias, alem de causar pequenas queimaduras se não cuidar rapidamente.",
+
+          classe: "Pequeno Réptil",
+          tamanho: "15.5cm",
+          habitat: "Floresta de Fogo",
+          peso: "200 g",
+          afinidade: "Camuflagem, Sobrevivencia",
+          diet: "insectivoro",
+
+          nivel: "fácil",
+          elemento: "Fogo",
+          status: "queimadura/cegueira",
+          fraqueza: "Gelo/Água",
+
+          drops: ["liquido quente", "Pele de Charmaleão"],
+
+          curiosidade: "curiosidades",
+        },
+
+        agnideo: {
+          image: "img/agnideo.png",
+
+          description:
+            "Conhecidos como tanques vivos das terras vulcânicas, os Agnideos são répteis ancestrais que evoluiram em perfeita sintonia como o magma. Eles são lentos, mas implacaveis, vivem em bandos, Seu corpo é protegido por placas ósseas fundidas a minerais vulcânicos, constantemente resfriadas e reforçadas pelo contato com a lava fluida, possuem uma massa na cauda pesada e com espinhos que utilizam para se defender de predadores maiores.",
+
+          classe: "Grande réptil",
+          tamanho: "11 m",
+          habitat: "Floresta de Fogo/Pico de Zeta",
+          peso: "9 Ton",
+          afinidade: "Docil/Protetor",
+          diet: "Herbívoro",
+
+          nivel: "Difícil",
+          elemento: "Fogo/Magma",
+          status: "queimadura/contusão",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Pedaços da Carapaças", "Massa da Cauda", "Escamas de Agnideos"],
+
+          curiosidade: "curiosidades",
+        },
+
+        javali: {
+          image: "img/javali.png",
+
+          description:
+            "Conhecidos por sua agressividade e territorialidade, esses Javalis são herbívoros robustos que habitam as florestas de fogo. Seu corpo é coberto por cerdas inflamaveis que entram em combustão quando excitados ou em estado de furia, tornando-os em verdadeiras investidas de destruição.",
+
+          classe: "Mamifero",
+          tamanho: "1,70 m",
+          habitat: "Floresta de Fogo",
+          peso: "250 kg",
+          afinidade: "Territorialista / Agressivo",
+          diet: "Herbívoro",
+
+          nivel: "Médio",
+          elemento: "Fogo",
+          status: " Queimadura/ Corte / Perfuração",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Presas Incandescentes", "Pelagem de Javali", "Carne Queimada"],
+
+          curiosidade: "curiosidades",
+        },
+
+        sharmos: {
+          image: "img/sharmos.png",
+
+          description:
+            "Répteis extremamente adaptaveis que habitam as florestas de Fogo e campos de fuligem do Pico de Zeta. Sua pele especializada lhes permite não se queimarem quando atacam presas que soltam fogo, normalmente andam em grupos ou sempre perto de um Giga-Sharmos, são veçozes e inteligentes na hora de emboscar suas presas",
+
+          classe: "Répteis medios",
+          tamanho: "80 cm",
+          habitat: "Floresta de Fogo / Pico de Zeta",
+          peso: "25 a 30 kg",
+          afinidade: "Territorialista / Agressivo",
+          diet: "Carnivoros / Carniceiros",
+
+          nivel: "Médio",
+          elemento: "Fogo",
+          status: " Queimadura/ Corte / Perfuração",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Pele de Sharmos", "Garras Afiadas", "Dentes de Sharmos"],
+
+          curiosidade: "curiosidades",
+        },
+
+        gigasharmos: {
+          image: "img/gigasharmos.png",
+
+          description:
+            "Uma variação rara e naturalmente evoluida dos Sharmos, o Giga-Sharmos é o ápice da linhagem predatória de seu grupo. Normalmente os Sharmos se tornam Giga-Sharmos quando passam a caçar sozinhos ou quando são abandonados pelo grupo, forçando-os a ficarem maiores e mais ferozes. Seu Corpo maior, um crista expandida na sua dorsal e de coloração mais escura permitem que ele absorva mais calor do ambiente, aumentando sua força e velocidade, uma. Líderes territorias natos, caçam sozinhos e respondem o chamado dos seu bando caso entrem em perigo.",
+
+          classe: "Répteis Grandes",
+          tamanho: "3 m",
+          habitat: "Floresta de Fogo / Pico de Zeta",
+          peso: "1,03 ton",
+          afinidade: "Territorialista / Agressivo",
+          diet: "Carnivoros / Carniceiros",
+
+          nivel: "Médio",
+          elemento: "Fogo",
+          status: " Queimadura/ Corte / Veneno",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Pele de Giga-Sharmos", "Juba de Giga-Sharmos", "Vela Dorsal de Giga"],
+
+          curiosidade: "curiosidades",
+        },
+
+        magnar: {
+          image: "img/magnar.png",
+
+          description:
+            "Magnar é um réptil alado altamente adaptado ao calor extremo e atividades vulcânicas. gerlamente andam sozinhos, usa sua lingua para atacar, defender e caçar. Seu Comportamento é territorial, barulhanto e estratégico, costumam ficar nos céus e nas florestas de fogo. Dizem que que sua lingua é grudenta e libera um liquido que queima até a alma",
+
+          classe: "Répteis Grandes",
+          tamanho: "4 m",
+          habitat: "Floresta de Fogo / Caverna ceslete",
+          peso: "1,5 ton",
+          afinidade: "Camuflagem / Fugitivos",
+          diet: "Carnivoros / Insetivoros",
+
+          nivel: "Médio",
+          elemento: "Fogo",
+          status: " Queimadura/ Contusão / Veneno",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Pele de Magnar", "Lingua de Magnar", "Cauda de Magnar"],
+
+          curiosidade: "curiosidades",
+        },
+
+        vulkhanoboa: {
+          image: "img/vulkhanoboa.png",
+
+          description:
+            "Uma colossal serpente alada conhecida por transformar florestas inteiras em mares de fogo. A Vulkhanoboa possui escamas negras infláveis que se expandem como bolsas vulcânicas, liberando calor extremo e energia dracônica concentrada. Seu enorme capelo lembra o de uma naja, mas em cada lado existem círculos biológicos brilhantes que funcionam como órgãos de expulsão de energia dracônica, emitindo pulsos capazes de distorcer o ar ao redor. Diferente de wyverns comuns, a Vulkhanoboa possui dois pares de asas: o par frontal é gigantesco e musculoso, usado para manipular correntes térmicas, enquanto o traseiro estabiliza seus movimentos serpentinos durante voo e ataques giratórios. Quando enfurecida, ela bate as asas em conjunto enquanto expele fogo pressurizado pelas escamas infláveis, criando gigantescos tornados flamejantes que consomem tudo ao redor. ",
+
+          classe: "Super Predador",
+          tamanho: "60 m",
+          habitat: "Floresta de Fogo",
+          peso: "13 Ton",
+          afinidade: "Extremamente Agressiva",
+          diet: "Carnivora",
+
+          nivel: "Muito Difícil",
+          elemento: "Fogo/Energia Draconica",
+          status: "queimadura/contusão/veneno",
+          fraqueza: "Gelo/Água",
+
+          drops: ["Presas de Vulkhanoboa", "Escamas de Vulkhanoboa", "chocalho de Vulkhanoboa"],
+
+          curiosidade: "curiosidades",
+        },
+      };
+
+      function showMonster(monsterName) {
+        const monster = monsters[monsterName];
+
+        // IMAGEM
+        document.getElementById("monsterImage").src = monster.image;
+
+        // DESCRIÇÃO
+        document.getElementById("monsterDescription").innerText =
+          monster.description;
+
+        // FICHA
+        document.getElementById("classe").innerText = monster.classe;
+
+        document.getElementById("tamanho").innerText = monster.tamanho;
+
+        document.getElementById("habitat").innerText = monster.habitat;
+
+        document.getElementById("peso").innerText = monster.peso;
+
+        document.getElementById("afinidade").innerText = monster.afinidade;
+
+        document.getElementById("diet").innerText = monster.diet;
+
+        //COMBATE
+        document.getElementById("nivel").innerText = monster.nivel;
+
+        document.getElementById("elemento").innerText = monster.elemento;
+
+        document.getElementById("status").innerText = monster.status;
+
+        document.getElementById("fraqueza").innerText = monster.fraqueza;
+
+        // DROPS
+
+        const dropsContainer = document.getElementById("dropsContainer");
+
+        dropsContainer.innerHTML = "";
+
+        // CURIOSIDADE 
+
+        document.getElementById("curiosidade").innerText = monster.curiosidade;
+
+        monster.drops.forEach((drop) => {
+          dropsContainer.innerHTML += `
+      <div class="drop-item">
+        ${drop}
+      </div>
+    `;
+        });
+      }
+
+      showMonster("charmaleao");
+    </script>
+  </body>
+</html>
